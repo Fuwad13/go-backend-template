@@ -1,6 +1,6 @@
 # Go backend template
 
-A starting point for REST APIs in Go. It gives you a layered project (handler → service → repository), type-safe SQL with sqlc, Goose migrations that are also embedded in the binary, JWT sign-up and sign-in, request validation with readable errors, structured logging, rate limiting, an optional Redis cache, health and readiness checks, and Swagger docs. Unit tests cover the shared packages and the auth flow.
+A starting point for REST APIs in Go. It gives you a layered project (handler → service → repository), type-safe SQL with sqlc, Goose migrations, JWT sign-up and sign-in, request validation with readable errors, structured logging, rate limiting, an optional Redis cache, health and readiness checks, and Swagger docs. Unit tests cover the shared packages and the auth flow.
 
 **Stack**
 
@@ -96,7 +96,7 @@ curl localhost:8080/v1/users/me -H "Authorization: Bearer $TOKEN"
 ## Project structure
 
 ```
-cmd/api/                       entry point: config, wiring, routes, server, `migrate` subcommand
+cmd/api/                       entry point: config, wiring, routes, server
 internal/
   auth/                        sign-up, sign-in, JWT issuing and validation
   users/                       current user and user listing
@@ -104,7 +104,7 @@ internal/
   db/
     postgresql/
       postgres.go              connection pool setup
-      migrations/              Goose SQL migrations, embedded into the binary
+      migrations/              Goose SQL migrations
       queries/                 SQL queries that sqlc compiles
       sqlc/                    generated query code (do not edit)
     cache/                     cache interface, Redis client, no-op fallback
@@ -193,7 +193,6 @@ The API reads environment variables and loads `.env` if it exists. Variables alr
 | `GOOSE_DRIVER` | – | for the goose CLI | Always `postgres`. Read by the goose CLI only. |
 | `GOOSE_DBSTRING` | – | **yes** | PostgreSQL connection string. Used by the API and the goose CLI. |
 | `GOOSE_MIGRATION_DIR` | – | for the goose CLI | Migration folder. Read by the goose CLI only. |
-| `MIGRATE_ON_START` | `false` | no | Run the embedded migrations (`up`) before serving. Handy in development. |
 | `DB_MAX_CONNS` | `25` | no | Maximum pool connections. |
 | `DB_MIN_CONNS` | `5` | no | Minimum idle pool connections. Must not exceed `DB_MAX_CONNS`. |
 | `JWT_SECRET` | – | **yes** | HMAC secret for signing tokens. At least 32 bytes. |
@@ -220,17 +219,6 @@ make migrate-up
 make migrate-status
 make migrate-down       # roll back the last migration
 ```
-
-**In deployment**, the migrations are embedded in the binary, so you don't need the source tree or the goose CLI. The `migrate` subcommand loads and validates the same configuration as the server (so `GOOSE_DBSTRING` and `JWT_SECRET` must be set) and connects to `GOOSE_DBSTRING`:
-
-```sh
-./api migrate up
-./api migrate down
-./api migrate status
-./api migrate version
-```
-
-Alternatively, set `MIGRATE_ON_START=true` to apply pending migrations each time the server starts.
 
 ## License
 

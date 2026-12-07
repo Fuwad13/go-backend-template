@@ -27,10 +27,9 @@ type AppConfig struct {
 }
 
 type DBConfig struct {
-	DSN            string
-	MaxConns       int
-	MinConns       int
-	MigrateOnStart bool
+	DSN      string
+	MaxConns int
+	MinConns int
 }
 
 type JWTConfig struct {
@@ -62,10 +61,9 @@ func Load() (*Config, error) {
 			CORSAllowedOrigins: GetStringArray("CORS_ALLOWED_ORIGINS", []string{"http://localhost:3000"}),
 		},
 		DB: DBConfig{
-			DSN:            GetString("GOOSE_DBSTRING", ""),
-			MaxConns:       GetInt("DB_MAX_CONNS", 25),
-			MinConns:       GetInt("DB_MIN_CONNS", 5),
-			MigrateOnStart: GetBool("MIGRATE_ON_START", false),
+			DSN:      GetString("GOOSE_DBSTRING", ""),
+			MaxConns: GetInt("DB_MAX_CONNS", 25),
+			MinConns: GetInt("DB_MIN_CONNS", 5),
 		},
 		JWT: JWTConfig{
 			Secret:   GetString("JWT_SECRET", ""),
