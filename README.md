@@ -2,6 +2,8 @@
 
 A starting point for REST APIs in Go. It gives you a layered project (handler → service → repository), type-safe SQL with sqlc, Goose migrations, JWT sign-up and sign-in, request validation with readable errors, structured logging, rate limiting, an optional Redis cache, health and readiness checks, and Swagger docs. Unit tests cover the shared packages and the auth flow.
 
+For the reasoning behind this structure, read [A Clean Layered Architecture for Go Backends](https://www.fuwad.com/blog/go-layered-architecture).
+
 **Stack**
 
 - [chi](https://github.com/go-chi/chi) router and [go-chi/cors](https://github.com/go-chi/cors)
